@@ -1,0 +1,33 @@
+# Data package (Zenodo), third-party tools and databases
+/data/*
+!/data/README.md
+/containers/*.sif
+/blastdb/
+/hmm_databases/
+/spineXpublic/
+/fldpnn_work/
+
+# Secrets
+config.php
+umami_config.php
+worker.env
+.env
+
+# Created by runs
+/work/
+/training/features/
+/training/data/features.npy
+/training/data/feature_names.json
+/training/data/folds.csv
+/training/deployment_models/
+/evaluation/runs/
+/evaluation/caspro_cv/cache/
+/evaluation/caspro_cv/official/
+/evaluation/competitors/inputs/
+/evaluation/competitors/pssm/
+/evaluation/competitors/CasPro-ESM2/
+/evaluation/competitors/CRISPRCasStack/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store

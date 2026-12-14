@@ -1,0 +1,38 @@
+{
+  "v1": {
+    "candidates": {
+      "mean_res_L0": {
+        "max_diff_short": 5.245208740234375e-06,
+        "max_diff_long": 5.7220458984375e-06,
+        "median_diff": 9.5367431640625e-07,
+        "nearest_row_is_same_row": 1.0,
+        "pass": true
+      },
+      "mean_res_L1022": {
+        "max_diff_short": 5.245208740234375e-06,
+        "max_diff_long": 0.3439784049987793,
+        "median_diff": 9.5367431640625e-07,
+        "nearest_row_is_same_row": 1.0,
+        "pass": false
+      },
+      "mean_all_L0": {
+        "max_diff_short": 0.037866950035095215,
+        "max_diff_long": 0.002599000930786133,
+        "median_diff": 0.010017246007919312,
+        "nearest_row_is_same_row": 1.0,
+        "pass": false
+      },
+      "mean_all_L1022": {
+        "max_diff_short": 0.037866950035095215,
+        "max_diff_long": 0.34464311599731445,
+        "median_diff": 0.01128774881362915,
+        "nearest_row_is_same_row": 1.0,
+        "pass": false
+      }
+    },
+    "winners": [
+      "mean_res_L0"
+    ],
+    "tol": 0.0001
+  }
+}

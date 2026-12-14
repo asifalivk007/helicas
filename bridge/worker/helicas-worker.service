@@ -1,0 +1,47 @@
+# HELI-Cas compute worker — polls the bridge and runs predictions.
+#
+# Install:
+#   sudo cp helicas-worker.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now helicas-worker
+#   journalctl -u helicas-worker -f
+#
+# Change concurrency: edit MAX_PARALLEL / THREADS_PER_JOB below (or use
+# `sudo systemctl edit helicas-worker` to override), then:
+#   sudo systemctl daemon-reload && sudo systemctl restart helicas-worker
+# Do NOT also set these two in worker.env — EnvironmentFile= wins over Environment=.
+
+[Unit]
+Description=HELI-Cas compute worker (polls the web server)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=CHANGE_ME
+Group=CHANGE_ME
+WorkingDirectory=/opt/heli-cas
+
+# ── Concurrency (default: 2 parallel jobs x 8 threads = 16 CPUs) ──
+Environment=MAX_PARALLEL=2
+Environment=THREADS_PER_JOB=8
+
+# Secrets and paths (BRIDGE_URL, WORKER_TOKEN, CAS_PYTHON, ...)
+EnvironmentFile=/opt/heli-cas/bridge/worker/worker.env
+Environment=PYTHONUNBUFFERED=1
+
+ExecStart=/usr/bin/python3 /opt/heli-cas/bridge/worker/helicas_worker.py
+
+Restart=always
+RestartSec=10
+# Give running jobs time to be released back to the queue on stop.
+KillMode=mixed
+TimeoutStopSec=60
+
+# Be polite on a shared workstation.
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+[Install]
+WantedBy=multi-user.target

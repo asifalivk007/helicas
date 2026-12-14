@@ -1,0 +1,3 @@
+# Safety net for Apache/LiteSpeed hosting: this folder (config with secrets, job store with
+# submitters' sequences and emails) must never be served, even if it ends up inside public_html.
+Require all denied

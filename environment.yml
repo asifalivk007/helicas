@@ -1,0 +1,17 @@
+name: helicas
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - numpy=1.26.4
+  - pandas=2.3.3
+  - scipy
+  - scikit-learn=1.7.2      # the version the model files were saved with
+  - catboost=1.2.10
+  - lightgbm=4.7.0
+  - joblib
+  - biopython
+  - pip
+  - pip:
+      - pyhmmer==0.12.3

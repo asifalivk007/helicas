@@ -1,0 +1,41 @@
+# ============================================================================
+#  HELI-Cas web server: git exclusions
+# ============================================================================
+
+# ---- SECRETS: never commit ----------------------------------------------------
+# The bridge config (worker token, SMTP password) and the Umami credentials live in
+# the bridge folder OUTSIDE the web root; these patterns catch copies made by mistake.
+config.php
+umami_config.php
+.env
+.env.*
+*.key
+*.pem
+*credentials*.php
+*secret*.php
+
+# ---- Runtime data written by the server -----------------------------------------
+# Job store and visitor-globe caches (they hold submitters' sequences and visitor locations).
+data/
+globe_cache.json
+city_coords.json
+
+# ---- Editor / OS cruft ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# ---- Logs / backups ---------------------------------------------------------------
+*.log
+*.bak
+*.old
+*.orig
+*.rej
+
+# ---- Local tooling ----------------------------------------------------------------
+.claude/

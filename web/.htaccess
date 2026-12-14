@@ -1,0 +1,91 @@
+# ============================================================================
+#  HELI-Cas web server: Apache / LiteSpeed configuration.
+#  Caddy ignores this file; the same rules for Caddy are in bridge/README.md.
+#  Every module-specific directive is wrapped in <IfModule>, so a disabled module
+#  can never cause a 500 error.
+# ============================================================================
+
+# --- Bridge folder (job store, worker token, Umami credentials) -------------
+# Must be OUTSIDE the web root. Set its absolute path when it is not ../helicas_bridge:
+# SetEnv HELICAS_BRIDGE_DIR /path/to/helicas_bridge
+
+# --- No directory listings ---------------------------------------------------
+Options -Indexes
+
+# --- Upload / request size (FASTA input is capped at 10 KB per sequence; batch 50 KB)
+LimitRequestBody 1048576
+
+# --- Protect files that must never be served ---------------------------------
+# Dot-files (.env, .gitignore, .htaccess, ...)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Internal data, notes, logs and backups
+<FilesMatch "(?i)\.(json|md|log|env|ini|bak|old|orig|py|sh|txt)$">
+    Require all denied
+</FilesMatch>
+# ... but robots.txt must stay public
+<Files "robots.txt">
+    Require all granted
+</Files>
+
+# Secrets, in case one is ever copied into the web root by mistake
+<FilesMatch "^(umami_config|config)\.php$">
+    Require all denied
+</FilesMatch>
+
+# VCS metadata and the server-side data folder
+<IfModule mod_alias.c>
+    RedirectMatch 404 (?i)/\.(git|svn|hg|bzr)(/|$)
+    RedirectMatch 404 (?i)^/data(/|$)
+</IfModule>
+
+# --- Ensure .php is executed as PHP ------------------------------------------
+<IfModule mod_mime.c>
+    AddType application/x-httpd-php .php
+</IfModule>
+
+# --- HTTP -> HTTPS (loop-safe behind a TLS-terminating proxy and on localhost)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteCond %{HTTP_HOST} !=localhost
+    RewriteCond %{HTTP_HOST} !=127.0.0.1
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# --- Security headers ----------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    # Enable HSTS only once HTTPS is confirmed stable (it locks the host to HTTPS):
+    # Header always set Strict-Transport-Security "max-age=15768000"
+    # API responses must never be cached by proxies
+    <FilesMatch "^(backend|worker|globe-data)\.php$">
+        Header always set Cache-Control "no-store"
+    </FilesMatch>
+</IfModule>
+
+# --- Compression ---------------------------------------------------------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+# --- Browser caching (HTML uncached so results and status are always fresh) ----
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html              "access plus 0 seconds"
+    ExpiresByType application/json       "access plus 0 seconds"
+    ExpiresByType text/css               "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType image/png              "access plus 1 year"
+    ExpiresByType image/jpeg             "access plus 1 year"
+    ExpiresByType image/svg+xml          "access plus 1 year"
+    ExpiresByType image/x-icon           "access plus 1 year"
+    ExpiresByType font/woff2             "access plus 1 year"
+    ExpiresByType application/pdf        "access plus 1 month"
+</IfModule>

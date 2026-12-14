@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: If you use HELI-Cas, please cite the article and this software.
+title: HELI-Cas
+abstract: Identification of CRISPR-associated (Cas) proteins from sequence with a multi-source feature ensemble.
+type: software
+version: 1.0.0
+license: MIT
+url: https://heli-cas.abrl.in/
+repository-code: https://github.com/asifalivk007/helicas
+authors: &authors
+  - family-names: Vadakkethil
+    given-names: Asif Ali
+  - family-names: Hosamani
+    given-names: Akash M.
+  - family-names: Angadi
+    given-names: Ulavappa B.
+  - family-names: Jaiswal
+    given-names: Sarika
+  - family-names: Iquebal
+    given-names: Mir Asif
+  - family-names: Molla
+    given-names: Kutubuddin A.
+preferred-citation:
+  type: article
+  title: "HELI-Cas: a multi-source feature ensemble learning framework for accurate identification of CRISPR-associated (Cas) proteins"
+  authors: *authors
+  year: 2026
+  notes: Manuscript submitted

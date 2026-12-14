@@ -1,0 +1,80 @@
+{
+ "published Cas118": {
+  "ACC": 0.941,
+  "SN": 0.966,
+  "SP": 0.915,
+  "MCC": 0.866
+ },
+ "Cas118, PRIMARY authors settings": {
+  "N": 118,
+  "TP": 51,
+  "TN": 52,
+  "FP": 7,
+  "FN": 8,
+  "ACC": 0.8729,
+  "SN": 0.8644,
+  "SP": 0.8814,
+  "MCC": 0.7459,
+  "AUC": 0.8752
+ },
+ "D1, PRIMARY authors settings": {
+  "N": 206,
+  "TP": 97,
+  "TN": 96,
+  "FP": 7,
+  "FN": 6,
+  "ACC": 0.9369,
+  "SN": 0.9417,
+  "SP": 0.932,
+  "MCC": 0.8738,
+  "AUC": 0.9373
+ },
+ "D2, PRIMARY authors settings": {
+  "N": 128,
+  "TP": 44,
+  "TN": 63,
+  "FP": 1,
+  "FN": 20,
+  "ACC": 0.8359,
+  "SN": 0.6875,
+  "SP": 0.9844,
+  "MCC": 0.7036,
+  "AUC": 0.8547
+ },
+ "Cas118, sensitivity: our PSSMs": {
+  "N": 118,
+  "TP": 52,
+  "TN": 52,
+  "FP": 7,
+  "FN": 7,
+  "ACC": 0.8814,
+  "SN": 0.8814,
+  "SP": 0.8814,
+  "MCC": 0.7627,
+  "AUC": 0.8776
+ },
+ "D1, sensitivity: our PSSMs": {
+  "N": 206,
+  "TP": 93,
+  "TN": 96,
+  "FP": 7,
+  "FN": 10,
+  "ACC": 0.9175,
+  "SN": 0.9029,
+  "SP": 0.932,
+  "MCC": 0.8353,
+  "AUC": 0.9387
+ },
+ "D2, sensitivity: our PSSMs": {
+  "N": 128,
+  "TP": 49,
+  "TN": 63,
+  "FP": 1,
+  "FN": 15,
+  "ACC": 0.875,
+  "SN": 0.7656,
+  "SP": 0.9844,
+  "MCC": 0.7686,
+  "AUC": 0.8578
+ }
+}

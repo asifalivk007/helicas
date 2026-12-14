@@ -1,0 +1,37 @@
+{
+  "args": {
+    "variant": "restore_best",
+    "esm": "cache/esm2_t6_8M_mean_res_L0_330.npy",
+    "aatp": "None",
+    "seeds": "[42, 630, 1337]",
+    "inner_frac": "0.15",
+    "device": "cpu",
+    "threads": "4",
+    "heli_oof": "None",
+    "out": "None",
+    "check_folds_only": "False",
+    "mock_features": "False"
+  },
+  "inputs": {
+    "esm": "cache/esm2_t6_8M_mean_res_L0_330.npy",
+    "esm_sha256": "9547e7b732015d542310084637501d7e4cf61e88a8f30f99be8765017807e8bd",
+    "aatp": "cache/aatp_330.npy",
+    "aatp_sha256": "0344a5c336690c3f4008a3ab96a9ef3b9f286de3d982b0770f3fd59548430050",
+    "esm_meta": {
+      "checkpoint": "esm2_t6_8M_UR50D",
+      "layer": 6,
+      "pooling": "mean_res",
+      "max_len": 0,
+      "device": "cpu",
+      "n": 330,
+      "torch": "2.15.0+cpu",
+      "fair_esm": "2.0.0"
+    }
+  },
+  "fasta_sha256": "98fa15cabd261e0b06df285a8f0c56819c8cb0071e7095feec2e24fa452ae087",
+  "labels_sha256": "33dba17622db51e2b686b4110e94f8e4a24d0368db8ebac980d5c69c0c24b261",
+  "heli_oof": "data/predictions/cross_validation/heli_cas_oof.tsv",
+  "python": "3.11.18",
+  "torch": "2.15.0+cpu",
+  "sklearn": "1.9.1"
+}

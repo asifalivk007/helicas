@@ -1,0 +1,11 @@
+# robots.txt: HELI-Cas web server (ICAR-IASRI & ICAR-IARI)
+# Job result pages (view-job.php) are kept out of the index by a `noindex` meta tag,
+# not by Disallow, so crawlers can still fetch them and honour the tag.
+User-agent: *
+Allow: /
+Disallow: /backend.php
+Disallow: /worker.php
+Disallow: /globe-data.php
+Disallow: /data/
+
+Sitemap: https://heli-cas.abrl.in/sitemap.xml
