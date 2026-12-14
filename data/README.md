@@ -1,6 +1,7 @@
 # Data
 
-The datasets and prediction files are archived on Zenodo, not in this repository. Download `heli-cas-data-v1.0.zip` from
+The datasets and prediction files are deposited on Zenodo, not in this repository, and will be made public upon publication of the
+article. Then download `heli-cas-data-v1.0.zip` from
 https://doi.org/10.5281/zenodo.25186339 and unpack it so that its folders lie directly in `data/`:
 
 ```bash

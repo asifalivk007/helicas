@@ -8,28 +8,8 @@ evolutionary-profile, predicted-structure, disorder, physicochemical, HMM-domain
 with five CatBoost models. A protein is called Cas when at least three of the five models vote Cas.
 
 - Web server: https://heli-cas.abrl.in/ (no installation needed)
-- Datasets and the predictions of every compared method: Zenodo, https://doi.org/10.5281/zenodo.25186339 (see [`data/README.md`](data/README.md))
-
-## Performance
-
-Matthews correlation coefficient (MCC) and ROC-AUC on the same sequences for every method:
-
-| Benchmark | N | CRISPRCasStack | CasPro-ESM2 (released, D1-trained) | CasPro-ESM2 (retrained on Dataset 2) | HELI-Cas |
-|---|---|---|---|---|---|
-| Cas118 subset of D1 | 60 | 0.702 / 0.842 | 0.874 / 0.958 | – | **1.000 / 1.000** |
-| D1 | 206 | 0.874 / 0.937 | **0.953** / 0.988 | – | **0.953 / 1.000** |
-| D2 | 126 | 0.698 / 0.850 | 0.620 / 0.974 | 0.909 / 0.971 | **0.953 / 0.998** |
-
-- 146 of the 206 D1 sequences are in the training set of both other methods, so their D1 values are not independent.
-- The differences between HELI-Cas and the D1-trained CasPro-ESM2 on D1 and the Cas118 subset, and between HELI-Cas and the
-  retrained CasPro-ESM2 on D2, are not statistically significant for correct and incorrect calls (McNemar test). The
-  difference to the D1-trained CasPro-ESM2 on D2 is (*p* < 0.001).
-- On the benchmark proteins that neither model was trained on (60 from D1 and 81 from D2, 140 different proteins), HELI-Cas made no
-  error and the released CasPro-ESM2 31 (McNemar *p* < 0.001; `evaluation/compare_unseen.py`).
-- Five-fold cross-validation on the 330 training proteins: MCC 0.897 ± 0.051 (CasPro-ESM2 on the same folds: 0.839 ± 0.059).
-
-`python evaluation/compare_methods.py` recomputes the table, with confidence intervals and paired tests, from the released
-prediction files.
+- Datasets and the predictions of every compared method: Zenodo, https://doi.org/10.5281/zenodo.25186339, public upon publication of the article
+  (see [`data/README.md`](data/README.md))
 
 ## Contents
 
@@ -81,7 +61,7 @@ or tool version changes the features.
 ## Citation
 
 Vadakkethil A.A., Hosamani A.M., Angadi U.B., Jaiswal S., Iquebal M.A., Molla K.A. *HELI-Cas: a multi-source feature ensemble
-learning framework for accurate identification of CRISPR-associated (Cas) proteins.* Manuscript submitted. The reference will
+learning framework for accurate identification of CRISPR-associated (Cas) proteins.* Manuscript in preparation. The reference will
 be updated on publication; see also [`CITATION.cff`](CITATION.cff).
 
 ## License
