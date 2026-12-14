@@ -8,7 +8,7 @@ evolutionary-profile, predicted-structure, disorder, physicochemical, HMM-domain
 with five CatBoost models. A protein is called Cas when at least three of the five models vote Cas.
 
 - Web server: https://heli-cas.abrl.in/ (no installation needed)
-- Datasets and the predictions of every compared method: Zenodo (see [`data/README.md`](data/README.md))
+- Datasets and the predictions of every compared method: Zenodo, https://doi.org/10.5281/zenodo.25186339 (see [`data/README.md`](data/README.md))
 
 ## Performance
 
