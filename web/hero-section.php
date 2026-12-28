@@ -145,8 +145,8 @@
                                     <div class="cas-flow__label">MCC on independent sets D1 and D2</div>
                                 </div>
                                 <div class="cas-flow__stat">
-                                    <div class="cas-flow__value">0.897</div>
-                                    <div class="cas-flow__label">MCC, 5-fold cross-validation</div>
+                                    <div class="cas-flow__value">0.976</div>
+                                    <div class="cas-flow__label">Accuracy on independent sets D1 and D2</div>
                                 </div>
                                 <div class="cas-flow__stat">
                                     <div class="cas-flow__value">0</div>

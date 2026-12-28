@@ -172,6 +172,30 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
     padding-top: 76px;
+    /* Sticky footer. A short page (view-job.php with an expired link, a failed
+       lookup) left the footer stopping mid-screen with bare white below it.
+       The body becomes a flex column and the footer takes up the slack; pages
+       whose content is already taller than the viewport are unaffected. */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Only the real page footer, which is the last child of <body>. */
+body > .footer {
+    margin-top: auto;
+}
+
+/* The job id is a 36-character UUID with no break opportunities, so its badge
+   grew to 398px and ran off a 375px phone screen, leaving the id unreadable.
+   word-break alone is not enough: .badge sets white-space: nowrap, which wins. */
+.job-id-badge {
+    white-space: normal;
+    max-width: 100%;
+}
+.job-id-badge #viewJobId {
+    word-break: break-all;
+    white-space: normal;
 }
 
 .section-padding {
@@ -764,4 +788,39 @@ html, body {
     .display-5 {
         font-size: 1.6rem !important;
     }
+}
+
+/* ============================================================================
+   Footer (moved out of footer.php on 2026-12-14, where it was inlined on every
+   page). The institute logos previously carried a fixed height AND width plus
+   five !important media-query tiers to override them; neither logo is 158x150
+   (iari.png is 230x219, iasri.png 376x397), so that distorted both. One fluid
+   height with width:auto keeps each logo's own aspect ratio at every width.
+   ========================================================================= */
+.responsive-img {
+    height: clamp(65px, 11vw, 150px);
+    width: auto;
+    padding: 10px;
+    background-color: rgb(248, 248, 255);
+    border-radius: 0;
+}
+
+/* No focus ring for mouse clicks, keep it for keyboard focus */
+.btn-link:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+    border: none;
+}
+
+/* Footer links follow the green theme */
+.footer .btn-link {
+    color: var(--info-color) !important;
+    text-decoration: none;
+}
+.footer .btn-link:hover {
+    color: var(--primary-color) !important;
+    text-decoration: underline;
+}
+.footer .btn-link i {
+    color: var(--primary-color) !important;
 }

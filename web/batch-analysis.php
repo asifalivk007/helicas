@@ -212,6 +212,6 @@
         </div>
     </div>
 
-    <script src="js/batch-analysis.js"></script>
+    <script src="js/batch-analysis.js?v=<?= @filemtime(__DIR__ . '/js/batch-analysis.js') ?: 1 ?>"></script>
 
 <?php include 'footer.php'; ?>

@@ -7,5 +7,13 @@ Disallow: /backend.php
 Disallow: /worker.php
 Disallow: /globe-data.php
 Disallow: /data/
+Disallow: /_bridge/
+# Page fragments: included by the real pages, but fetchable on their own, where they
+# return unstyled HTML with no <html> or <title>. Keep them out of the index.
+Disallow: /hero-section.php
+Disallow: /about-section.php
+Disallow: /analysis-section.php
+Disallow: /documentation-section.php
+Disallow: /results-section.php
 
 Sitemap: https://heli-cas.abrl.in/sitemap.xml

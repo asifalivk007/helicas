@@ -10,11 +10,11 @@
                         <p class="mb-0"><span id="resultsJobLabel" class="badge bg-info text-dark d-none"></span></p>
                         <div id="jobLinkBar" class="job-link-bar mx-auto mt-3" style="display: none;">
                             <label for="jobLinkInput" class="small fw-semibold mb-1 d-block">
-                                <i class="fas fa-link me-1"></i>Job link — save it to come back to these results later
+                                <i class="fas fa-link me-1"></i>Job link — save it to come back to these results (kept for 30 days)
                             </label>
                             <div class="input-group input-group-sm">
                                 <input type="text" class="form-control" id="jobLinkInput" readonly
-                                       onclick="this.select()" aria-label="Job link">
+                                       aria-label="Job link">
                                 <button type="button" class="btn btn-primary" id="jobLinkCopyBtn">
                                     <i class="fas fa-copy me-1"></i>Copy
                                 </button>
@@ -67,13 +67,13 @@
                             </div>
                             <div class="card-body">
                                 <div class="d-grid gap-2">
-                                    <button class="btn btn-outline-primary btn-sm" onclick="exportResults('csv')">
+                                    <button class="btn btn-outline-primary btn-sm" data-export="csv">
                                         <i class="fas fa-file-csv me-1"></i>Export CSV
                                     </button>
-                                    <button class="btn btn-outline-primary btn-sm" onclick="exportResults('json')">
+                                    <button class="btn btn-outline-primary btn-sm" data-export="json">
                                         <i class="fas fa-file-code me-1"></i>Export JSON
                                     </button>
-                                    <button class="btn btn-outline-primary btn-sm" onclick="exportResults('pdf')">
+                                    <button class="btn btn-outline-primary btn-sm" data-export="pdf">
                                         <i class="fas fa-file-pdf me-1"></i>Export Report
                                     </button>
                                 </div>

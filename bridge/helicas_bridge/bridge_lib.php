@@ -54,6 +54,8 @@ function cfg(string $key, $default = null)
             'worker_online_sec' => 90,
             'max_queued_total'  => 100,
             'max_active_per_ip' => 10,
+            'max_emails_per_address_per_day' => 50,
+            'max_emails_total_per_day'       => 450,   // free Gmail stops at about 500
         ];
     }
     return $config[$key] ?? $default;
@@ -495,6 +497,50 @@ function results_link(string $jobId): string
     return $base !== '' ? "$base/view-job.php?job_id=$jobId" : "(job id: $jobId)";
 }
 
+/**
+ * Counter key for an address: a keyed hash, so the file holds no addresses. Spellings that
+ * reach the same mailbox (case, "+tag", Gmail dots) share one key.
+ */
+function mail_key(string $addr): string
+{
+    $addr   = strtolower(trim($addr));
+    $at     = (int)strrpos($addr, '@');
+    $local  = explode('+', substr($addr, 0, $at), 2)[0];
+    $domain = substr($addr, $at + 1);
+    if ($domain === 'gmail.com' || $domain === 'googlemail.com') {
+        $local  = str_replace('.', '', $local);
+        $domain = 'gmail.com';
+    }
+    return sign('mail', "$local@$domain");
+}
+
+/**
+ * Anyone can type anyone's address into the form, so emails are capped per address and in
+ * total per UTC day. $change = +1 books one email and returns how many are left today for
+ * this address, or null when a cap is reached; -1 gives back one that could not be sent.
+ */
+function mail_quota(string $addr, int $change): ?int
+{
+    return with_lock(function () use ($addr, $change): ?int {
+        $file  = data_dir() . '/mail_count.json';
+        $today = gmdate('Y-m-d');
+        $count = read_json_file($file);
+        if (($count['day'] ?? '') !== $today) {
+            $count = ['day' => $today, 'total' => 0, 'to' => []];
+        }
+        $key  = mail_key($addr);
+        $max  = (int)cfg('max_emails_per_address_per_day');
+        $sent = (int)($count['to'][$key] ?? 0);
+        if ($change > 0 && ($sent >= $max || $count['total'] >= (int)cfg('max_emails_total_per_day'))) {
+            return null;
+        }
+        $count['to'][$key] = max(0, $sent + $change);
+        $count['total']    = max(0, $count['total'] + $change);
+        write_json_atomic($file, $count);
+        return $max - $count['to'][$key];
+    });
+}
+
 /** Fire-and-forget notification for a job that just reached done/failed. */
 function notify_job_finished(array $job): void
 {
@@ -516,7 +562,11 @@ function notify_job_finished(array $job): void
                  . 'Sequences: ' . count($results) . "\n"
                  . "Cas:       $nCas\n"
                  . 'Non-Cas:   ' . (count($results) - $nCas) . "\n\n"
-                 . 'View results: ' . results_link($id) . "\n\n"
+                 . 'View results: ' . results_link($id) . "\n"
+                 // Read from the config so the promise in the mail always matches
+                 // what purge_old_jobs() actually does.
+                 . 'This link works for ' . (int)cfg('retention_days')
+                 . " days after the job finished; after that the results are deleted.\n\n"
                  . "-- HELI-Cas\n";
     } elseif ($job['status'] === 'failed') {
         $err = trim((string)($job['error_msg'] ?? '(no error message recorded)'));
@@ -535,6 +585,16 @@ function notify_job_finished(array $job): void
         return;
     }
 
+    $left = mail_quota($to, +1);
+    if ($left === null) {
+        error_log("[helicas] [$id] notification email skipped: daily limit reached");
+        return;
+    }
+    if ($left === 0) {
+        $body .= "\nThis is the last HELI-Cas email to this address today (daily limit). Further jobs\n"
+               . "still run; open them with the job link shown when you submitted them.\n";
+    }
+
     for ($attempt = 1; $attempt <= 3; $attempt++) {
         try {
             smtp_send($to, $subject, $body);
@@ -543,13 +603,14 @@ function notify_job_finished(array $job): void
         } catch (Throwable $e) {
             error_log("[helicas] [$id] email attempt $attempt/3 failed: " . $e->getMessage());
             if ($e->getCode() === 5) {          // permanent SMTP error — don't retry
-                return;
+                break;
             }
             if ($attempt < 3) {
                 sleep(2 ** $attempt);
             }
         }
     }
+    mail_quota($to, -1);                        // nothing was sent
 }
 
 /**

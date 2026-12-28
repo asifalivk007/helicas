@@ -178,14 +178,13 @@
                 </div>
             </div>
 
-            <!-- Second Row - 4 Members -->
-            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 mb-4">
+            <!-- Second Row - 2 Members -->
+            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 mb-4 justify-content-center">
                 <div class="col">
                     <div class="card h-100 border-0 shadow team-member">
                         <div class="card-body text-center p-4">
                             <div class="team-member__avatar mx-auto mb-3">
-                                <!-- no photo yet: initials avatar (add images/team/akash_500.png and restore the <img>) -->
-                                <div class="team-member__photo team-member__initials" role="img" aria-label="Akash M Hosamani">AMH</div>
+                                <img class="team-member__photo" src="images/team/akash_500.png" alt="Akash M Hosamani">
                             </div>
                             <h5 class="fw-semibold mb-1">Akash M Hosamani</h5>
                             <div class="text-primary fw-semibold small text-uppercase mb-2" style="letter-spacing:0.06em;">PhD Research Scholar</div>
@@ -225,95 +224,12 @@
                     </div>
                 </div>
 
-                <div class="col">
-                    <div class="card h-100 border-0 shadow team-member">
-                        <div class="card-body text-center p-4">
-                            <div class="team-member__avatar mx-auto mb-3">
-                                <img class="team-member__photo" src="images/team/member_500.png" alt="Member">
-                            </div>
-                            <h5 class="fw-semibold mb-1">Member</h5>
-                            <div class="text-primary fw-semibold small text-uppercase mb-2" style="letter-spacing:0.06em;">Current Designation</div>
-                            <div class="small text-muted mb-1">Department or Division</div>
-                            <div class="small text-muted fst-italic mb-3">Institute Details</div>
-                            <div class="d-flex justify-content-center gap-2">
-                                <a class="social-btn" href="#" target="_blank" aria-label="Profile link">
-                                    <i class="fas fa-address-card"></i>
-                                </a>
-                                <a class="social-btn" href="#" target="_blank" aria-label="LinkedIn profile">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
-                <div class="col">
-                    <div class="card h-100 border-0 shadow team-member">
-                        <div class="card-body text-center p-4">
-                            <div class="team-member__avatar mx-auto mb-3">
-                                <img class="team-member__photo" src="images/team/member_500.png" alt="Member">
-                            </div>
-                            <h5 class="fw-semibold mb-1">Member</h5>
-                            <div class="text-primary fw-semibold small text-uppercase mb-2" style="letter-spacing:0.06em;">Current Designation</div>
-                            <div class="small text-muted mb-1">Department or Division</div>
-                            <div class="small text-muted fst-italic mb-3">Institute Details</div>
-                            <div class="d-flex justify-content-center gap-2">
-                                <a class="social-btn" href="#" target="_blank" aria-label="Profile link">
-                                    <i class="fas fa-address-card"></i>
-                                </a>
-                                <a class="social-btn" href="#" target="_blank" aria-label="LinkedIn profile">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
 
-            <!-- Third Row - 2 Members -->
-            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-4 justify-content-center">
-                <div class="col">
-                    <div class="card h-100 border-0 shadow team-member">
-                        <div class="card-body text-center p-4">
-                            <div class="team-member__avatar mx-auto mb-3">
-                                <img class="team-member__photo" src="images/team/member_500.png" alt="Member">
-                            </div>
-                            <h5 class="fw-semibold mb-1">Member</h5>
-                            <div class="text-primary fw-semibold small text-uppercase mb-2" style="letter-spacing:0.06em;">Current Designation</div>
-                            <div class="small text-muted mb-1">Department or Division</div>
-                            <div class="small text-muted fst-italic mb-3">Institute Details</div>
-                            <div class="d-flex justify-content-center gap-2">
-                                <a class="social-btn" href="#" target="_blank" aria-label="Profile link">
-                                    <i class="fas fa-address-card"></i>
-                                </a>
-                                <a class="social-btn" href="#" target="_blank" aria-label="LinkedIn profile">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="col">
-                    <div class="card h-100 border-0 shadow team-member">
-                        <div class="card-body text-center p-4">
-                            <div class="team-member__avatar mx-auto mb-3">
-                                <img class="team-member__photo" src="images/team/member_500.png" alt="Member">
-                            </div>
-                            <h5 class="fw-semibold mb-1">Member</h5>
-                            <div class="text-primary fw-semibold small text-uppercase mb-2" style="letter-spacing:0.06em;">Current Designation</div>
-                            <div class="small text-muted mb-1">Department or Division</div>
-                            <div class="small text-muted fst-italic mb-3">Institute Details</div>
-                            <div class="d-flex justify-content-center gap-2">
-                                <a class="social-btn" href="#" target="_blank" aria-label="Profile link">
-                                    <i class="fas fa-address-card"></i>
-                                </a>
-                                <a class="social-btn" href="#" target="_blank" aria-label="LinkedIn profile">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>

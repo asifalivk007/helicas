@@ -15,11 +15,25 @@ const POLL_INTERVAL_MS = 5000;
 document.addEventListener('DOMContentLoaded', function() {
     initializeComponents();
     setupEventListeners();
+    setupResultActions();
     setupScrollAnimations();
     setupActiveNavigation();
     // Deep-link restore: if the URL carries ?job_id=<uuid>, resume viewing it.
     restoreJobFromURL();
 });
+
+// Result buttons, one listener for all of them (rows and the details modal are added later).
+// The Content-Security-Policy in header.php blocks onclick="..." attributes.
+function setupResultActions() {
+    document.addEventListener('click', function (e) {
+        const el = e.target.closest('[data-export], [data-details], [data-export-one], #jobLinkInput');
+        if (!el) return;
+        if (el.id === 'jobLinkInput')               el.select();
+        else if (el.dataset.export !== undefined)    exportResults(el.dataset.export);
+        else if (el.dataset.details !== undefined)   showSequenceDetails(Number(el.dataset.details));
+        else if (el.dataset.exportOne !== undefined) exportSingleResult(Number(el.dataset.exportOne));
+    });
+}
 
 // Initialize all components
 function initializeComponents() {
@@ -316,6 +330,24 @@ function showJobLink(jobId) {
     }
 }
 
+// Results are deleted from the server a set time after a job finishes, so an old
+// link is expected to stop working. Say so, and stop offering to save the link.
+function showJobGone() {
+    const bar = document.getElementById('jobLinkBar');
+    if (bar) bar.style.display = 'none';   // "come back to these results later" is now false
+    const msg = 'These results are no longer on the server. Finished jobs are kept for '
+              + '30 days and then deleted, so this link has most likely expired. If you '
+              + 'saved the CSV, JSON or PDF export you still have the full result; '
+              + 'otherwise please run the sequence again.';
+    const box = document.getElementById('jobGoneAlert');
+    if (box) {
+        box.innerHTML = '<i class="fas fa-circle-exclamation me-2"></i>' + msg;
+        box.style.display = 'block';
+    } else {
+        showNotification(msg, 'error');    // analysis.php has no alert box
+    }
+}
+
 function clearJobInURL() {
     const u = new URL(window.location.href);
     u.searchParams.delete('job_id');
@@ -338,9 +370,11 @@ async function restoreJobFromURL() {
     showJobLink(jobId);
 
     try {
-        const resp = await fetch(`${API_BASE}/api/status/${jobId}`);
+        const resp = await fetch(`${API_BASE}/api/status/${encodeURIComponent(jobId)}`);
         if (resp.status === 404) {
-            // Stale link — job was cleaned up or never existed
+            // Stale link: the job was purged after the retention window, or the id
+            // is wrong. Explain it — otherwise the page just sits there empty.
+            showJobGone();
             clearJobInURL();
             return;
         }
@@ -543,7 +577,7 @@ async function pollJobStatus(jobId) {
         }
 
         try {
-            const resp = await fetch(`${API_BASE}/api/status/${jobId}`);
+            const resp = await fetch(`${API_BASE}/api/status/${encodeURIComponent(jobId)}`);
             if (resp.status === 404) throw Object.assign(new Error('Job not found'), { fatal: true });
             if (!resp.ok) throw new Error(`Status check failed: ${resp.status}`);
             const status = await resp.json();
@@ -589,7 +623,7 @@ async function pollJobStatus(jobId) {
 
 async function fetchAndShowResults(jobId) {
     try {
-        const resp = await fetch(`${API_BASE}/api/results/${jobId}`);
+        const resp = await fetch(`${API_BASE}/api/results/${encodeURIComponent(jobId)}`);
         if (!resp.ok) throw new Error(`Results fetch failed: ${resp.status}`);
         const data = await resp.json();
         // a page opened by the job link has no cached lengths: take them from the API
@@ -647,6 +681,14 @@ function parseSequences(sequences) {
 
 // (simulateProgress, completeAnalysis, generateMockResults removed — replaced by real API)
 
+// Escape text before it goes into an HTML string. sequence_id comes straight from the
+// submitted FASTA header, so anyone can put markup in it and share the job link.
+function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+}
+
 // Display results in table
 // Accepts array of SequenceResult objects from the API:
 //   { sequence_id, prediction, probability, fold_votes }
@@ -662,11 +704,11 @@ function displayResults(results) {
             : `<span class="text-muted">—</span>`;
         const row = document.createElement('tr');
         row.innerHTML = `
-            <td class="fw-bold">${result.sequence_id}</td>
+            <td class="fw-bold">${escapeHtml(result.sequence_id)}</td>
             <td>${lengthCell}</td>
             <td>
                 <span class="badge ${getCasTypeBadgeClass(result.prediction)}">
-                    ${result.prediction}
+                    ${escapeHtml(result.prediction)}
                 </span>
             </td>
             <td>
@@ -678,9 +720,9 @@ function displayResults(results) {
                     </div>
                 </div>
             </td>
-            <td>${result.fold_votes} / 5</td>
+            <td>${Number(result.fold_votes)} / 5</td>
             <td>
-                <button class="btn btn-sm btn-outline-primary" onclick="showSequenceDetails(${index})">
+                <button class="btn btn-sm btn-outline-primary" data-details="${index}">
                     <i class="fas fa-eye"></i> Details
                 </button>
             </td>
@@ -761,7 +803,7 @@ function showSequenceDetails(index) {
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title">
-                            <i class="fas fa-dna me-2"></i>${result.sequence_id}
+                            <i class="fas fa-dna me-2"></i>${escapeHtml(result.sequence_id)}
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                     </div>
@@ -770,7 +812,7 @@ function showSequenceDetails(index) {
                             <div class="col-md-6">
                                 <strong>Prediction:</strong>
                                 <span class="badge ${getCasTypeBadgeClass(result.prediction)} ms-2">
-                                    ${result.prediction}
+                                    ${escapeHtml(result.prediction)}
                                 </span>
                             </div>
                             <div class="col-md-6">
@@ -785,7 +827,7 @@ function showSequenceDetails(index) {
                                     : '<span class="text-muted">unknown</span>'}
                             </div>
                             <div class="col-md-6">
-                                <strong>Fold votes (Cas):</strong> ${result.fold_votes} / 5
+                                <strong>Fold votes (Cas):</strong> ${Number(result.fold_votes)} / 5
                             </div>
                         </div>
                         <div class="row mb-3">
@@ -799,7 +841,7 @@ function showSequenceDetails(index) {
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="button" class="btn btn-primary" onclick="exportSingleResult(${index})">
+                        <button type="button" class="btn btn-primary" data-export-one="${index}">
                             <i class="fas fa-download me-1"></i>Export
                         </button>
                     </div>
@@ -937,6 +979,14 @@ function exportPDF(results) {
     showNotification('Results exported as PDF', 'success');
 }
 
+// Quote a CSV text field. Spreadsheets run a cell that starts with = + - @ as a formula,
+// and the text comes from the submitted FASTA header, so those get a leading apostrophe.
+function csvText(s) {
+    s = String(s == null ? '' : s);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return `"${s.replace(/"/g, '""')}"`;
+}
+
 // Generate CSV content
 function generateCSV(results) {
     const headers = ['Sequence_ID', 'Length', 'Prediction', 'Probability', 'Fold_Votes'];
@@ -945,7 +995,7 @@ function generateCSV(results) {
     results.forEach(result => {
         const length = lookupLength(result.sequence_id);
         const row = [
-            `"${result.sequence_id}"`,
+            csvText(result.sequence_id),
             length !== null ? length : '',
             result.prediction,
             result.probability.toFixed(4),
@@ -973,7 +1023,7 @@ function exportSingleResult(index) {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
     
-    showNotification(`Single result exported for ${result.id}`, 'success');
+    showNotification(`Single result exported for ${result.sequence_id}`, 'success');
 }
 
 // Handle file upload — validates client-side, actual upload happens on form submit
@@ -1047,7 +1097,7 @@ function showNotification(message, type = 'info') {
     }[type] || 'info-circle';
     
     notification.innerHTML = `
-        <i class="fas fa-${icon} me-2"></i>${message}
+        <i class="fas fa-${icon} me-2"></i>${escapeHtml(message)}
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     `;
     

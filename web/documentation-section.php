@@ -47,7 +47,7 @@
                                         <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>109 features selected by dual-pipeline mRMR–Boruta inside each fold, plus 2 phmmer similarity scores, spanning sequence, evolutionary-profile, structure/disorder, physicochemical and HMM signals</li>
                                         <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Cross-validation macro-F1 <strong>0.948&nbsp;±&nbsp;0.025</strong>, MCC <strong>0.897&nbsp;±&nbsp;0.051</strong> (5-fold CV); independent benchmarks MCC <strong>0.953</strong> on D1 (N&nbsp;=&nbsp;206) and <strong>0.953</strong> on D2 (N&nbsp;=&nbsp;126)</li>
                                         <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Asynchronous job API with FASTA upload and JSON body support</li>
-                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Batch-friendly — submit multi-sequence FASTAs and receive per-sequence predictions</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Batch Analysis page: upload a multi-sequence FASTA and it is split into one job per sequence, each scored independently</li>
                                     </ul>
 
                                     <div class="alert alert-info mt-4 mb-0">
@@ -78,13 +78,13 @@
                                         </div>
                                         <div class="col-md-6">
                                             <h5 class="fw-bold"><i class="fas fa-chart-bar text-primary me-2"></i>Step 4 — Read the results</h5>
-                                            <p class="mb-0">Each sequence gets a <strong>label</strong> (Cas/Non-Cas), a <strong>probability</strong> averaged across folds, and a <strong>fold-vote count</strong> (0–5). Export as CSV, JSON, or a PDF report from the results panel.</p>
+                                            <p class="mb-0">Each sequence gets a <strong>label</strong> (Cas/Non-Cas), a <strong>probability</strong> averaged across folds, and a <strong>fold-vote count</strong> (0–5). Export as CSV, JSON, or a PDF report from the results panel. Each job has its own link (<code>view-job.php?job_id=…</code>) that you can save or share. Results stay on the server for <strong>30 days</strong> after a job finishes and are then deleted, so download an export if you need them for longer.</p>
                                         </div>
                                     </div>
 
                                     <div class="alert alert-warning mt-4 mb-0">
                                         <i class="fas fa-exclamation-triangle me-2"></i>
-                                        Each submission accepts <strong>a single protein sequence, 85–2000 amino acids long</strong>. A short sequence (&lt; 300 aa) typically finishes in 3–6 minutes on CPU; sequences near the 2000 aa ceiling can take substantially longer because of PSI-BLAST. The job worker has a 2-hour timeout.
+                                        Each submission accepts <strong>a single protein sequence, 85–2000 amino acids long</strong>. Most sequences finish in 3–6 minutes on CPU, and a short protein (~100 aa) can finish in 2–3; sequences near the 2000 aa ceiling take substantially longer, mostly in PSI-BLAST and flDPnn. The job worker has a 2-hour timeout.
                                     </div>
                                 </div>
                             </div>
@@ -97,7 +97,7 @@
                                     <h3 class="fw-bold mb-3">Input Formats</h3>
 
                                     <h5 class="fw-bold">FASTA</h5>
-                                    <p>Standard FASTA with single-letter amino-acid sequences. <strong>Exactly one entry per submission.</strong> Sequence length must be between 50 and 2000 amino acids (inclusive).</p>
+                                    <p>Standard FASTA with single-letter amino-acid sequences. <strong>Exactly one entry per submission.</strong> Sequence length must be between 85 and 2000 amino acids (inclusive).</p>
                                     <div class="bg-light p-3 border rounded font-monospace mb-4" style="white-space: pre-wrap; font-size: 0.85rem;">&gt;sp|Q99ZW2|CAS9_STRP1 CRISPR-associated endonuclease Cas9/Csn1
 MDKKYSIGLDIGTNSVGWAVITDEYKVPSKKFKVLGNTDRHSIKKNLIGALLFDSGETAEAT
 RLKRTARRRYTRRKNRICYLQEIFSNEMAKVDDSFFHRLEESFLVEEDKKHERHPIFGNIVD

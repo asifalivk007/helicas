@@ -62,8 +62,8 @@ LimitRequestBody 1048576
     Header always set X-Frame-Options "SAMEORIGIN"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
-    # Enable HSTS only once HTTPS is confirmed stable (it locks the host to HTTPS):
-    # Header always set Strict-Transport-Security "max-age=15768000"
+    # Strict-Transport-Security and Content-Security-Policy are sent by header.php
+    # (the policy needs a new nonce per page).
     # API responses must never be cached by proxies
     <FilesMatch "^(backend|worker|globe-data)\.php$">
         Header always set Cache-Control "no-store"

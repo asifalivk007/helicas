@@ -54,6 +54,9 @@ The bridge library, the compute worker and the deployment guide are in
 Plain PHP includes and vanilla JavaScript (Bootstrap 5, Font Awesome, Chart.js, globe.gl);
 no framework and no build step.
 
+The libraries and fonts are served from `js/vendor/` and `css/vendor/`, not from a CDN; their licenses are in
+`js/vendor/licenses/`. The country outlines (`js/vendor/countries.geojson`) are Natural Earth data (public domain).
+
 ## Deployment notes
 
 - Copy the files to the web root; put the bridge folder one level above it and create

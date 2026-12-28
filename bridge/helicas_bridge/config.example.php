@@ -41,4 +41,9 @@ return [
     // Abuse guards on the public submit endpoint.
     'max_queued_total'  => 100,
     'max_active_per_ip' => 10,
+    // Completion emails per UTC day: anyone can type anyone's address into the form.
+    // Jobs over the limit still run; only the email is skipped. Keep the total below the
+    // provider's own limit: about 500 a day for free Gmail, 2,000 for Google Workspace.
+    'max_emails_per_address_per_day' => 50,
+    'max_emails_total_per_day'       => 450,
 ];

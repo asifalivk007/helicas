@@ -35,6 +35,13 @@ Needs PHP 8.1 or later.
 3. Optional visitor globe: copy `umami_config.example.php` to `umami_config.php`, fill it in, and set the analytics tag in `web/header.php`
    and the share link in `web/footer.php`.
 
+   `web/header.php` must name your analytics server in the Content-Security-Policy (`$umami`), otherwise browsers block it.
+
+`web/header.php` sends a Content-Security-Policy with a new nonce for every page, and HSTS. Inline scripts need `<?= $nonceAttr ?>`,
+`onclick="..."` attributes do not run, and text from visitors goes through `escapeHtml()` before it is put into HTML.
+
+E-mails are limited per address and in total per day (`max_emails_per_address_per_day`, `max_emails_total_per_day` in `config.php`).
+
 **Never publish `config.php`, `umami_config.php` or `worker.env`.**
 
 Apache and LiteSpeed read `web/.htaccess`. Caddy ignores it; use these rules in the site block:
@@ -79,6 +86,14 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now helicas-worker
 journalctl -u helicas-worker -f
 ```
+
+To run the worker under its own account, which sees only the pipeline folders (read-only) and its own work folder:
+
+```bash
+sudo bash isolate_worker.sh check       # read-only; then setup, test, switch (rollback undoes it)
+```
+
+`test` makes the same prediction under both accounts and compares every feature; `switch` works only after a passed test.
 
 The default is two jobs at a time with eight threads each (`MAX_PARALLEL`, `THREADS_PER_JOB` in the service file).
 

@@ -1,3 +1,24 @@
+<?php
+// Security headers. Sent from here, not from the web server, because the policy needs a new
+// nonce for every page and must work the same on Caddy and on Apache/LiteSpeed.
+// Inline script blocks run only if they print $nonceAttr; onclick="..." attributes never run:
+// add listeners in a .js file instead.
+$host     = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$is_local = strpos($host, 'localhost') !== false || strpos($host, '127.0.0.1') !== false;
+$nonce     = base64_encode(random_bytes(16));
+$nonceAttr = 'nonce="' . $nonce . '"';
+$umami     = 'https://analytics.example.org';
+header("Content-Security-Policy: default-src 'self'"
+    . "; script-src 'self' 'nonce-$nonce' $umami"
+    . "; style-src 'self' 'unsafe-inline'"
+    . "; img-src 'self' data: blob:"
+    . "; connect-src 'self' $umami" . ($is_local ? ' http://localhost:8000' : '')
+    . "; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
+if (!$is_local) {
+    // This host only (no includeSubDomains): other abrl.in sites are not affected.
+    header('Strict-Transport-Security: max-age=31536000');
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,10 +29,11 @@
 <?php if (!empty($noindex)): ?>
     <meta name="robots" content="noindex">
 <?php endif; ?>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500&display=swap" rel="stylesheet">
+    <!-- Libraries are self-hosted, versions in the file names: no third party can change what runs here -->
+    <link href="css/vendor/bootstrap-5.3.0.min.css" rel="stylesheet">
+    <link href="css/vendor/fontawesome-6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css?v=<?= @filemtime(__DIR__ . '/css/style.css') ?: 1 ?>" rel="stylesheet">
+    <link href="css/vendor/mitr/mitr.css" rel="stylesheet">
     <!-- HELI-Cas favicon set -->
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="images/helicas-32.png">

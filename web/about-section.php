@@ -61,7 +61,7 @@
                         <div class="card-body p-4 text-center">
                             <div class="text-warning mb-2"><i class="fas fa-stopwatch fa-lg"></i></div>
                             <h6 class="fw-bold">Runtime</h6>
-                            <p class="mb-0 small text-muted">About 2–3 minutes for a ~100-residue protein; long proteins (1,400–2,000 aa) take several minutes more, mostly in PSI-BLAST and flDPnn. Jobs queue when the server is busy; time limit 2 hours.</p>
+                            <p class="mb-0 small text-muted">Typically 3–6 minutes; a short protein (~100 aa) can finish in 2–3. Proteins near the 2,000 aa ceiling take substantially longer, mostly in PSI-BLAST and flDPnn. Jobs queue when the server is busy; time limit 2 hours.</p>
                         </div>
                     </div>
                 </div>
@@ -83,7 +83,7 @@
                                     </button>
                                 </div>
                             </div>
-                            <script>
+                            <script <?= $nonceAttr ?>>
                                 document.getElementById('copyCitationBtn').addEventListener('click', function () {
                                     const text = document.getElementById('heliCitation').innerText.trim();
                                     const done = () => { this.innerHTML = '<i class="fas fa-check me-1"></i>Copied'; };
