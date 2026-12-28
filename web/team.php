@@ -191,10 +191,10 @@
                             <div class="small text-muted mb-1">Agricultural Bioinformatics Division</div>
                             <div class="small text-muted fst-italic mb-3">ICAR-IASRI, New Delhi</div>
                             <div class="d-flex justify-content-center gap-2">
-                                <a class="social-btn" href="#" target="_blank" aria-label="Profile link">
+                                <a class="social-btn" href="https://orcid.org/0009-0004-8485-8297" target="_blank" aria-label="ORCID profile">
                                     <i class="fas fa-address-card"></i>
                                 </a>
-                                <a class="social-btn" href="#" target="_blank" aria-label="LinkedIn profile">
+                                <a class="social-btn" href="https://www.linkedin.com/in/akash-m-hosamani/" target="_blank" aria-label="LinkedIn profile">
                                     <i class="fab fa-linkedin-in"></i>
                                 </a>
                             </div>
