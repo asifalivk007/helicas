@@ -497,6 +497,11 @@ function lookupLength(sequenceId) {
     return (typeof v === 'number' && v > 0) ? v : null;
 }
 
+// Length of a result: from the API when it sent one (the batch page has no cached lengths).
+function resultLength(r) {
+    return (typeof r.length === 'number' && r.length > 0) ? r.length : lookupLength(r.sequence_id);
+}
+
 function notifyJobQueued(jobId, email) {
     const tail = email
         ? ` We'll try to email ${email} when it finishes (best-effort — the job link above the progress bar always works).`
@@ -698,7 +703,7 @@ function displayResults(results) {
 
     results.forEach((result, index) => {
         const pct = (result.probability * 100).toFixed(1);
-        const length = lookupLength(result.sequence_id);
+        const length = resultLength(result);
         const lengthCell = length !== null
             ? `${length} <span class="text-muted small">aa</span>`
             : `<span class="text-muted">—</span>`;
@@ -822,8 +827,8 @@ function showSequenceDetails(index) {
                         <div class="row mb-3">
                             <div class="col-md-6">
                                 <strong>Length:</strong>
-                                ${lookupLength(result.sequence_id) !== null
-                                    ? `${lookupLength(result.sequence_id)} aa`
+                                ${resultLength(result) !== null
+                                    ? `${resultLength(result)} aa`
                                     : '<span class="text-muted">unknown</span>'}
                             </div>
                             <div class="col-md-6">
@@ -874,12 +879,12 @@ function exportResults(format) {
     switch (format) {
         case 'csv':
             content = generateCSV(results);
-            filename = 'cas_proclassifier_results.csv';
+            filename = 'heli-cas_results.csv';
             mimeType = 'text/csv';
             break;
         case 'json':
             content = JSON.stringify(results, null, 2);
-            filename = 'cas_proclassifier_results.json';
+            filename = 'heli-cas_results.json';
             mimeType = 'application/json';
             break;
         case 'pdf':
@@ -905,7 +910,7 @@ function exportResults(format) {
 }
 
 // Export results as a PDF report using jsPDF + AutoTable (loaded in footer.php).
-function exportPDF(results) {
+function exportPDF(results, filename = 'heli-cas_results.pdf', jobName = '') {
     const jspdfNs = window.jspdf || {};
     const JsPDF = jspdfNs.jsPDF || window.jsPDF;
     if (!JsPDF) {
@@ -925,8 +930,8 @@ function exportPDF(results) {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     const jobLabelEl = document.getElementById('resultsJobLabel');
-    const jobLabel   = jobLabelEl && !jobLabelEl.classList.contains('d-none')
-        ? jobLabelEl.textContent.trim() : '';
+    const jobLabel   = jobName || (jobLabelEl && !jobLabelEl.classList.contains('d-none')
+        ? jobLabelEl.textContent.replace(/^Job:\s*/, '').trim() : '');
     const generated  = new Date().toLocaleString();
     if (jobLabel) { doc.text(`Job: ${jobLabel}`, marginX, y); y += 14; }
     doc.text(`Generated: ${generated}`, marginX, y); y += 14;
@@ -939,7 +944,7 @@ function exportPDF(results) {
 
     const head = [['Sequence ID', 'Length', 'Prediction', 'Probability', 'Fold Votes']];
     const body = results.map(r => {
-        const len = lookupLength(r.sequence_id);
+        const len = resultLength(r);
         return [
             String(r.sequence_id),
             len !== null ? String(len) : '—',
@@ -975,7 +980,7 @@ function exportPDF(results) {
         });
     }
 
-    doc.save('cas_proclassifier_results.pdf');
+    doc.save(filename);
     showNotification('Results exported as PDF', 'success');
 }
 
@@ -993,7 +998,7 @@ function generateCSV(results) {
     const rows = [headers.join(',')];
 
     results.forEach(result => {
-        const length = lookupLength(result.sequence_id);
+        const length = resultLength(result);
         const row = [
             csvText(result.sequence_id),
             length !== null ? length : '',

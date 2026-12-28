@@ -462,7 +462,7 @@
         const url  = URL.createObjectURL(blob);
         const a    = document.createElement('a');
         a.href = url;
-        a.download = 'cas_classifier_batch_template.fasta';
+        a.download = 'heli-cas_batch_template.fasta';
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         URL.revokeObjectURL(url);
         showNotification('Template downloaded: 1 multi-FASTA (3 Cas, 2 Non-Cas).', 'success');
@@ -620,7 +620,7 @@
             }
 
             const shortId = jobId.slice(0, 8);
-            const baseName = `cas_batch_${shortId}`;
+            const baseName = `heli-cas_${shortId}`;
 
             if (format === 'csv') {
                 const content = generateCSV(results);
@@ -630,7 +630,7 @@
                 triggerDownload(content, `${baseName}.json`, 'application/json');
             } else if (format === 'pdf') {
                 // exportPDF() writes the PDF directly via jsPDF and toasts on success.
-                exportPDF(results);
+                exportPDF(results, `${baseName}.pdf`, data.job_name || '');
             }
         } catch (err) {
             showNotification(`Download failed: ${err.message}`, 'error');
