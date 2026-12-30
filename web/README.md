@@ -4,7 +4,7 @@ Web interface of **HELI-Cas** (**H**igh-dimensional **E**nsemble **L**earning fo
 **I**dentification of **Cas** proteins), a binary classifier that predicts whether a protein
 sequence is a CRISPR-associated (Cas) protein.
 
-Developed by **ICAR-IASRI**, New Delhi and **ICAR-IARI**, New Delhi.
+Developed by **ICAR-IASRI**, New Delhi.
 
 🔗 **Live:** https://heli-cas.abrl.in/
 
@@ -73,7 +73,7 @@ See the [main README](../README.md#citation).
 ## License
 
 The code is released under the [MIT License](../LICENSE).
-Copyright (c) 2026 ICAR-IASRI, New Delhi and ICAR-IARI, New Delhi.
+Copyright (c) 2026 ICAR-IASRI, New Delhi.
 
 Data made available through the platform is subject to the ICAR Data Use Licence
 ([`others/ICAR_Data_Use_Licence.pdf`](others/ICAR_Data_Use_Licence.pdf)). Third-party tools
